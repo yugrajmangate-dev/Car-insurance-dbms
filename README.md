@@ -37,9 +37,11 @@ Copy-Item .env.example .env
 ```text
 MYSQL_HOST=localhost
 MYSQL_USER=root
-MYSQL_PASSWORD=your_mysql_password_here
+MYSQL_PASSWORD=<your MySQL password>
 MYSQL_DB=vehicle_insurance_db
-FLASK_SECRET_KEY=replace_with_a_long_random_secret
+FLASK_SECRET_KEY=<a long random value>
+ADMIN_PASSWORD=<choose one>
+REVIEWER_PASSWORD=<choose one>
 ```
 
 5. Run app
@@ -53,9 +55,7 @@ Open public portal: http://127.0.0.1:5000
 ## Step 1: Admin login + role dashboard
 
 - Login URL: http://127.0.0.1:5000/login
-- Default seeded users (change in `.env` for production-like setup):
-	- `admin / Admin@12345`
-	- `reviewer / Reviewer@12345`
+- The `admin` and `reviewer` accounts are created on first start with the passwords from `.env`.
 - Role permissions:
 	- `admin`: review + approve/reject + generate/download policy PDF
 	- `reviewer`: mark under review + view/download policy PDF for approved cases

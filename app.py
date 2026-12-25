@@ -30,7 +30,9 @@ PDF_ENGINE_AVAILABLE = importlib.util.find_spec("reportlab") is not None
 load_dotenv()
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-me")
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY")
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("FLASK_SECRET_KEY is not set. Copy .env.example to .env and fill it in.")
 
 POLICY_DIR = Path(__file__).resolve().parent / "generated_policies"
 ALLOWED_DASHBOARD_ROLES = {"admin", "reviewer"}
@@ -112,11 +114,11 @@ def seed_default_user(cursor, username, password, role, full_name, email):
 
 
 def ensure_default_users(cursor):
-    """Ensure admin and reviewer accounts are available."""
+    """Create the admin and reviewer accounts when their passwords are set."""
     admin_username = os.environ.get("ADMIN_USERNAME", "admin")
-    admin_password = os.environ.get("ADMIN_PASSWORD", "Admin@12345")
+    admin_password = os.environ.get("ADMIN_PASSWORD")
     reviewer_username = os.environ.get("REVIEWER_USERNAME", "reviewer")
-    reviewer_password = os.environ.get("REVIEWER_PASSWORD", "Reviewer@12345")
+    reviewer_password = os.environ.get("REVIEWER_PASSWORD")
 
     seed_default_user(
         cursor,
@@ -1043,4 +1045,4 @@ if __name__ == "__main__":
     except Error as err:
         print(f"Warning: Could not initialize database at startup: {err}")
 
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
